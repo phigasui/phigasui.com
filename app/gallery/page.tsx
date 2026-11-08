@@ -3,7 +3,7 @@ import styles from './gallery.module.css'
 import { ContentLayout } from '../../components/Layouts/ContentLayout'
 import { pageMetadata } from '../../lib/metadata'
 
-export const metadata = pageMetadata({ title: 'Gallery' })
+export const metadata = pageMetadata({ title: 'Gallery', path: '/gallery' })
 
 const images = [
   { path: '/images/alpagasui.png', name: 'alpagasui' },

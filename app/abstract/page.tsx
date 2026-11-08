@@ -1,7 +1,7 @@
 import { ContentLayout } from '../../components/Layouts/ContentLayout'
 import { pageMetadata } from '../../lib/metadata'
 
-export const metadata = pageMetadata({ title: 'Abstract' })
+export const metadata = pageMetadata({ title: 'Abstract', path: '/abstract' })
 
 const Abstract = () => {
   return (
