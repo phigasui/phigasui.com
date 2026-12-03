@@ -2,7 +2,7 @@ import styles from './sounds.module.css'
 import { ContentLayout } from '../../components/Layouts/ContentLayout'
 import { pageMetadata } from '../../lib/metadata'
 
-export const metadata = pageMetadata({ title: 'Sounds' })
+export const metadata = pageMetadata({ title: 'Sounds', path: '/sounds' })
 
 const trackIds = [241113779, 94333477, 92816817]
 

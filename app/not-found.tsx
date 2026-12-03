@@ -3,7 +3,7 @@ import Image from 'next/image'
 import styles from './errors.module.css'
 import { pageMetadata } from '../lib/metadata'
 
-export const metadata = pageMetadata({ title: '404 Not Found' })
+export const metadata = pageMetadata({ title: '404 Not Found', noindex: true })
 
 const Custom404 = () => (
   <>

@@ -5,7 +5,7 @@ import styles from './index.module.css'
 import { Card } from '../components/Card/Card'
 import { pageMetadata } from '../lib/metadata'
 
-export const metadata = pageMetadata()
+export const metadata = pageMetadata({ path: '/' })
 
 const HomePage = () => {
   return (
