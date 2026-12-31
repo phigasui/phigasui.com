@@ -18,7 +18,7 @@ const Sounds = () => {
 
 const SoundCloudContent = ({ trackId }: { trackId: number }) => (
   <div className={styles.sounds_item}>
-    <iframe width="100%" height="100%" scrolling="no" frameBorder="no" allow="autoplay" src={`https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/${trackId}&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true`}></iframe>
+    <iframe className={styles.sounds_player} title={`SoundCloud プレーヤー（トラック ${trackId}）`} loading="lazy" allow="autoplay" src={`https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/${trackId}&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true`}></iframe>
   </div>
 )
 
