@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import styles from './header.module.css'
 import { usePathname } from 'next/navigation'
+import { NAV_ITEMS } from '../../lib/navigation'
 
 const menuItemClass = (pathname: string, path: string) => {
   return pathname.startsWith(path) ? `${styles.menu_item} ${styles.selected}` : styles.menu_item
@@ -26,36 +27,16 @@ export const Header = () => {
       </Link>
 
       <ul className={styles.menu}>
-        <li className={menuItemClass(pathname, '/abstract')}>
-          <Link href="/abstract">
-            ABSTRACT
-          </Link>
-        </li>
-        <li className={menuItemClass(pathname, '/goods')}>
-          <Link href="/goods">
-            GOODS
-          </Link>
-        </li>
-        <li className={menuItemClass(pathname, '/sounds')}>
-          <Link href="/sounds">
-            SOUNDS
-          </Link>
-        </li>
-        <li className={menuItemClass(pathname, '/accounts')}>
-          <Link href="/accounts">
-            ACCOUNTS
-          </Link>
-        </li>
-        <li className={menuItemClass(pathname, '/gallery')}>
-          <Link href="/gallery">
-            GALLERY
-          </Link>
-        </li>
-        <li className={menuItemClass(pathname, 'blog')}>
-          <Link href="https://blog.phigasui.com">
-            BLOG
-          </Link>
-        </li>
+        {NAV_ITEMS.map(({ label, href, external }) => (
+          <li
+            key={href}
+            className={external ? styles.menu_item : menuItemClass(pathname, href)}
+          >
+            <Link href={href}>
+              {label}
+            </Link>
+          </li>
+        ))}
       </ul>
     </div>
   )

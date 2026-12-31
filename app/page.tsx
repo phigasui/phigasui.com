@@ -4,6 +4,7 @@ import styles from './index.module.css'
 
 import { Card } from '../components/Card/Card'
 import { pageMetadata } from '../lib/metadata'
+import { NAV_ITEMS } from '../lib/navigation'
 
 export const metadata = pageMetadata({ path: '/' })
 
@@ -24,36 +25,13 @@ const HomePage = () => {
       <div className={styles.top}>
         <h1 className={styles.title}>phigasui.com</h1>
         <ul className={styles.menu}>
-          <li className={styles.menu_item}>
-            <Link href="/abstract">
-              ABSTRACT
-            </Link>
-          </li>
-          <li className={styles.menu_item}>
-            <Link href="/goods">
-              GOODS
-            </Link>
-          </li>
-          <li className={styles.menu_item}>
-            <Link href="/sounds">
-              SOUNDS
-            </Link>
-          </li>
-          <li className={styles.menu_item}>
-            <Link href="/accounts">
-              ACCOUNTS
-            </Link>
-          </li>
-          <li className={styles.menu_item}>
-            <Link href="/gallery">
-              GALLERY
-            </Link>
-          </li>
-          <li className={styles.menu_item}>
-            <Link href="https://blog.phigasui.com">
-              BLOG
-            </Link>
-          </li>
+          {NAV_ITEMS.map(({ label, href }) => (
+            <li key={href} className={styles.menu_item}>
+              <Link href={href}>
+                {label}
+              </Link>
+            </li>
+          ))}
         </ul>
       </div>
     </Card>
